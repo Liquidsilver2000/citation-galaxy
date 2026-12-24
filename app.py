@@ -273,7 +273,7 @@ hr { border-color:var(--line); }
         st.number_input("Random seed", min_value=0, max_value=9999, step=1, key="seed")
         st.selectbox("Dataset scale", options=list(SCALES), key="dataset_scale")
         st.multiselect("Visible topics", TOPICS, key="topics")
-        st.button("Reset to default scenario", on_click=reset_defaults, use_container_width=True)
+        st.button("Reset to default scenario", on_click=reset_defaults, width="stretch")
         st.markdown("---")
         st.markdown("**Ranking definitions**")
         st.caption(
@@ -311,7 +311,7 @@ hr { border-color:var(--line); }
             data=settings_to_json(settings),
             file_name="citation_galaxy_settings.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
 
     st.markdown("""<style>
@@ -337,7 +337,7 @@ to trace its incoming and outgoing references through the stable constellation.
         st.warning(
             "No papers are visible. Add at least one topic in the sidebar to compute rankings."
         )
-        st.dataframe(quality_report(papers, references), hide_index=True, use_container_width=True)
+        st.dataframe(quality_report(papers, references), hide_index=True, width="stretch")
         return
 
     poor_candidates = result_a.rankings[result_a.rankings["citation_count"] == 0].sort_values(
@@ -413,7 +413,7 @@ to trace its incoming and outgoing references through the stable constellation.
     with network_column:
         st.plotly_chart(
             network_figure(result_a.rankings, edges_a, layout, selected_paper),
-            use_container_width=True,
+            width="stretch",
             key="citation_network",
             on_select="rerun",
             selection_mode=["box", "lasso"],
@@ -436,7 +436,7 @@ to trace its incoming and outgoing references through the stable constellation.
                         "pagerank_rank",
                     ]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
                 column_config={"pagerank": st.column_config.NumberColumn(format="%.8f")},
             )
@@ -470,7 +470,7 @@ to trace its incoming and outgoing references through the stable constellation.
                 st.dataframe(
                     incoming[["source_paper_id", "title", "year"]],
                     hide_index=True,
-                    use_container_width=True,
+                    width="stretch",
                 )
         with st.expander(f"Outgoing references · {len(outgoing)}"):
             if outgoing.empty:
@@ -481,17 +481,17 @@ to trace its incoming and outgoing references through the stable constellation.
                 st.dataframe(
                     outgoing[["target_paper_id", "title", "year"]],
                     hide_index=True,
-                    use_container_width=True,
+                    width="stretch",
                 )
 
     st.markdown("### Publication year × topic")
     st.plotly_chart(
         year_topic_figure(visible_a, selected_paper),
-        use_container_width=True,
+        width="stretch",
         config={"displaylogo": False, "displayModeBar": True},
     )
     with st.expander("Year-by-topic counts · table alternative"):
-        st.dataframe(year_topic_counts(visible_a), use_container_width=True, hide_index=True)
+        st.dataframe(year_topic_counts(visible_a), width="stretch", hide_index=True)
 
     st.markdown("## Clickable analysis workflow")
     tabs = st.tabs(
@@ -511,10 +511,10 @@ to trace its incoming and outgoing references through the stable constellation.
         )
         input_left, input_right = st.columns(2)
         input_left.markdown("**Paper records**")
-        input_left.dataframe(papers.head(14), use_container_width=True, hide_index=True)
+        input_left.dataframe(papers.head(14), width="stretch", hide_index=True)
         input_right.markdown("**Paper-to-reference edges**")
-        input_right.dataframe(references.head(14), use_container_width=True, hide_index=True)
-        st.dataframe(quality_report(papers, references), use_container_width=True, hide_index=True)
+        input_right.dataframe(references.head(14), width="stretch", hide_index=True)
+        st.dataframe(quality_report(papers, references), width="stretch", hide_index=True)
 
     with tabs[1]:
         st.markdown("### Preparation · induced visible graph and stable coordinates")
@@ -543,14 +543,14 @@ to trace its incoming and outgoing references through the stable constellation.
                 ],
             }
         )
-        st.dataframe(preparation, hide_index=True, use_container_width=True)
+        st.dataframe(preparation, hide_index=True, width="stretch")
         prep_left, prep_right = st.columns(2)
         prep_left.markdown("**Visible induced references**")
-        prep_left.dataframe(edges_a.head(16), use_container_width=True, hide_index=True)
+        prep_left.dataframe(edges_a.head(16), width="stretch", hide_index=True)
         prep_right.markdown("**Actual stable node coordinates**")
         prep_right.dataframe(
             layout[layout["paper_id"].isin(paper_options[:12])],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -561,7 +561,7 @@ to trace its incoming and outgoing references through the stable constellation.
         )
         analysis_left, analysis_right = st.columns([1.2, 1])
         analysis_left.plotly_chart(
-            convergence_figure(result_a.pagerank.history), use_container_width=True
+            convergence_figure(result_a.pagerank.history), width="stretch"
         )
         analysis_right.markdown(
             f"**Converged:** {result_a.pagerank.converged}  \n"
@@ -571,7 +571,7 @@ to trace its incoming and outgoing references through the stable constellation.
             f"**Final probability sum:** {result_a.rankings['pagerank'].sum():.12f}  \n"
             f"**Final L1 change:** {result_a.pagerank.history.iloc[-1]['l1_delta']:.3e}"
         )
-        st.dataframe(result_a.pagerank.history.tail(10), use_container_width=True, hide_index=True)
+        st.dataframe(result_a.pagerank.history.tail(10), width="stretch", hide_index=True)
         st.markdown("**Top visible papers · PageRank compared with citation baseline**")
         st.dataframe(
             result_a.rankings.head(15)[
@@ -585,7 +585,7 @@ to trace its incoming and outgoing references through the stable constellation.
                     "pagerank_rank_gain",
                 ]
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -625,12 +625,12 @@ to trace its incoming and outgoing references through the stable constellation.
                 },
             ]
         )
-        st.dataframe(evaluation_summary, use_container_width=True, hide_index=True)
+        st.dataframe(evaluation_summary, width="stretch", hide_index=True)
         st.markdown(
             f"Citation counts contain **{metrics_a.tied_citation_papers} papers involved in ties** at cutoff A. Ties share the same competition rank, so the next rank skips positions. The visible graph has **{metrics_a.disconnected_components} components**; its largest contains **{metrics_a.largest_component_papers} papers**. PageRank remains normalized across the whole graph rather than ranking each component separately."
         )
         st.markdown("#### Measured publication-age bias")
-        st.dataframe(age_summary, use_container_width=True, hide_index=True)
+        st.dataframe(age_summary, width="stretch", hide_index=True)
         st.markdown(
             f"**Poor-result case:** {poor['paper_id']} was published in **{int(poor['year'])}** and has **0 incoming citations** in visible graph A. Its PageRank rank is **#{int(poor['pagerank_rank'])}**. Neither method can infer research quality from absent references; recent papers are especially exposed to this cold-start limitation."
         )
@@ -664,7 +664,7 @@ to trace its incoming and outgoing references through the stable constellation.
                         "pagerank_rank_gain",
                     ]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         st.download_button(
@@ -692,7 +692,7 @@ to trace its incoming and outgoing references through the stable constellation.
                 + "; ".join(changed["Setting"].tolist())
                 + ". All other default settings remain unchanged."
             )
-        st.dataframe(changes, use_container_width=True, hide_index=True)
+        st.dataframe(changes, width="stretch", hide_index=True)
         common = comparison.dropna(subset=["pagerank_rank_shift"])
         improved = int((common["pagerank_rank_shift"] > 0).sum())
         declined = int((common["pagerank_rank_shift"] < 0).sum())
@@ -706,7 +706,7 @@ to trace its incoming and outgoing references through the stable constellation.
                 "No papers occur at both cutoffs, so rank shifts are undefined. Choose overlapping cutoffs or restore the default scenario."
             )
         else:
-            st.plotly_chart(rank_shift_figure(comparison), use_container_width=True)
+            st.plotly_chart(rank_shift_figure(comparison), width="stretch")
             st.dataframe(
                 common.head(20)[
                     [
@@ -721,7 +721,7 @@ to trace its incoming and outgoing references through the stable constellation.
                         "incoming_citation_change",
                     ]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         st.markdown("#### Where the simple baseline performs poorly")
